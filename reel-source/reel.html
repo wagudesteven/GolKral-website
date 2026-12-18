@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GolKral reel</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0F1427; --navy2: #141A2E; --card: #1B2238; --line: #2A3350;
+    --teal: #14C4B8; --tealD: #02A89E; --gold: #E2B85C; --red: #FF5A5F; --green: #2FCB71;
+    --txt: #F3F6FF; --mut: #98A2C0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 720px; height: 1280px; overflow: hidden; background: var(--navy); }
+  body { font-family: P, sans-serif; color: var(--txt); }
+  #stage { position: absolute; inset: 0; overflow: hidden;
+    background: radial-gradient(900px 700px at 80% -10%, rgba(20,196,184,.22), transparent 60%),
+                radial-gradient(700px 600px at -10% 110%, rgba(226,184,92,.14), transparent 60%), var(--navy); }
+  .abs { position: absolute; }
+  .layer { position: absolute; inset: 0; opacity: 0; }
+
+  /* story bar */
+  #bars { left: 36px; right: 36px; top: 34px; height: 5px; display: flex; gap: 8px; }
+  #bars div { flex: 1; background: rgba(255,255,255,.18); border-radius: 3px; overflow: hidden; }
+  #bars i { display: block; height: 100%; width: 0; background: var(--teal); }
+  #brand { left: 36px; top: 58px; display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 22px; }
+  .mark { width: 40px; height: 40px; border-radius: 11px; display: block; }
+  #brand small { font-weight: 500; color: var(--mut); font-size: 15px; }
+
+  /* titles */
+  .kicker { left: 0; right: 0; top: 128px; text-align: center; font-size: 17px; font-weight: 700; letter-spacing: 3px; color: var(--teal); }
+  .title { left: 40px; right: 40px; top: 156px; text-align: center; font-size: 46px; font-weight: 800; line-height: 1.12; letter-spacing: -.5px; }
+  .title em { font-style: normal; color: var(--gold); }
+
+  /* phone */
+  .phone { left: 170px; top: 292px; width: 380px; height: 700px; border-radius: 46px; background: #05070F;
+    padding: 12px; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 2px #2B3352 inset; }
+  .screen { position: relative; width: 100%; height: 100%; border-radius: 36px; overflow: hidden; background: var(--navy2); }
+  .notch { position: absolute; left: 50%; top: 10px; width: 92px; height: 24px; margin-left: -46px; border-radius: 14px; background: #05070F; z-index: 9; }
+  .scr { position: absolute; inset: 0; padding: 48px 16px 16px; opacity: 0; }
+  .scr h4 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+  .scr .sub { font-size: 12.5px; color: var(--mut); margin-bottom: 14px; }
+  .row { display: flex; align-items: center; gap: 11px; padding: 11px 12px; background: var(--card); border-radius: 14px; margin-bottom: 9px; border: 1px solid var(--line); }
+  .ic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; font-size: 17px; flex: none; }
+  .row b { font-size: 14px; font-weight: 600; display: block; }
+  .row span { font-size: 11.5px; color: var(--mut); }
+  .row .chev { margin-left: auto; color: var(--mut); font-size: 18px; }
+  .btn { height: 50px; border-radius: 14px; display: grid; place-items: center; font-weight: 700; font-size: 16px; }
+  .tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: 62px; background: #0B1020; border-top: 1px solid var(--line);
+    display: flex; justify-content: space-around; align-items: center; font-size: 11px; color: var(--mut); }
+  .tabbar div { text-align: center; line-height: 1.3; }
+  .tabbar .on { color: var(--gold); font-weight: 700; }
+
+  /* tap ring */
+  #tap { width: 62px; height: 62px; margin: -31px 0 0 -31px; border-radius: 50%; border: 4px solid #fff;
+    background: rgba(255,255,255,.22); opacity: 0; z-index: 50; }
+
+  /* captions */
+  .cap { left: 44px; right: 44px; top: 1030px; display: flex; align-items: center; gap: 18px; opacity: 0; }
+  .num { width: 62px; height: 62px; flex: none; border-radius: 18px; background: var(--teal); color: #052422;
+    display: grid; place-items: center; font-size: 30px; font-weight: 800; }
+  .cap p { font-size: 31px; font-weight: 700; line-height: 1.2; }
+  .cap p small { display: block; font-size: 19px; font-weight: 500; color: var(--mut); margin-top: 2px; }
+  #foot { left: 0; right: 0; bottom: 40px; text-align: center; font-size: 15px; color: var(--mut); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bars" class="abs"><div><i></i></div><div><i></i></div><div><i></i></div><div><i></i></div><div><i></i></div></div>
+  <div id="brand" class="abs"><img class="mark" src="../website/logo.jpg"><div>GolKral Tips <small>· how it works</small></div></div>
+
+  <!-- ===== 0: intro ===== -->
+  <div class="layer" id="L0">
+    <img class="abs" id="introMark" src="../website/logo.jpg" style="left:220px;top:250px;width:280px;height:280px;border-radius:64px;box-shadow:0 30px 90px rgba(226,184,92,.35)">
+    <div class="abs" id="introT" style="left:0;right:0;top:590px;text-align:center;font-size:66px;font-weight:800;letter-spacing:-1px">GolKral Tips</div>
+    <div class="abs" id="introS" style="left:0;right:0;top:680px;text-align:center;font-size:26px;color:var(--mut)">Football analysis & daily predictions</div>
+    <div class="abs" id="introChips" style="left:0;right:0;top:790px;display:flex;justify-content:center;gap:14px">
+      <div class="chip" style="padding:14px 24px;border-radius:40px;background:rgba(226,184,92,.15);border:2px solid var(--gold);color:var(--gold);font-weight:700;font-size:22px">👑 VIP</div>
+      <div class="chip" style="padding:14px 24px;border-radius:40px;background:rgba(20,196,184,.15);border:2px solid var(--teal);color:var(--teal);font-weight:700;font-size:22px">🤝 Referrals</div>
+      <div class="chip" style="padding:14px 24px;border-radius:40px;background:rgba(47,203,113,.15);border:2px solid var(--green);color:var(--green);font-weight:700;font-size:22px">🎁 Rewards</div>
+    </div>
+  </div>
+
+  <!-- ===== 1: VIP ===== -->
+  <div class="layer" id="L1">
+    <div class="abs kicker">PART 1 · VIP ACCESS</div>
+    <div class="abs title">How to unlock <em>VIP tips</em></div>
+  </div>
+
+  <!-- ===== 2: Referrals ===== -->
+  <div class="layer" id="L2">
+    <div class="abs kicker">PART 2 · REFERRALS</div>
+    <div class="abs title">Invite friends, <em>earn points</em></div>
+  </div>
+
+  <!-- ===== 3: Rewards ===== -->
+  <div class="layer" id="L3">
+    <div class="abs kicker">PART 3 · REWARDS</div>
+    <div class="abs title">Claim <em>free VIP</em> with your points</div>
+  </div>
+
+  <!-- ===== phone (shared by 1–3) ===== -->
+  <div class="abs phone" id="phone"><div class="screen"><div class="notch"></div>
+
+    <!-- VIP list -->
+    <div class="scr" id="sVip">
+      <h4>VIP Predictions</h4><div class="sub">Pick a package to open it</div>
+      <div class="row" id="pk0"><div class="ic" style="background:#2E86DE33">📊</div><div><b>VIP Under/Over</b><span>4 games today</span></div><div class="chev">›</div></div>
+      <div class="row" id="pk1"><div class="ic" style="background:#27AE6033">⚽</div><div><b>VIP BTTS</b><span>3 games today</span></div><div class="chev">›</div></div>
+      <div class="row" id="pk2"><div class="ic" style="background:#8E44AD33">⚖️</div><div><b>VIP Draws</b><span>2 games today</span></div><div class="chev">›</div></div>
+      <div class="row" id="pk3"><div class="ic" style="background:#16A08533">🏆</div><div><b>VIP Final Winner</b><span>5 games today</span></div><div class="chev">›</div></div>
+      <div class="row" id="pk4"><div class="ic" style="background:#C0392B33">🎯</div><div><b>VIP Exact Score</b><span>2 games today</span></div><div class="chev">›</div></div>
+      <div class="row" id="pk5" style="border-color:var(--gold)"><div class="ic" style="background:#E2B85C33">👑</div><div><b>VIP Combined</b><span>Every package in one</span></div><div class="chev">›</div></div>
+      <div class="tabbar"><div>🏠<br>Home</div><div>🆓<br>Free</div><div class="on">👑<br>VIP</div><div>📈<br>Results</div><div>🎁<br>Refer</div></div>
+    </div>
+
+    <!-- Payment -->
+    <div class="scr" id="sPay">
+      <div style="height:120px;border-radius:20px;background:linear-gradient(135deg,#27AE60,#1B7A44);padding:18px;display:flex;gap:14px;align-items:center;margin-bottom:14px">
+        <div class="ic" style="width:52px;height:52px;background:rgba(255,255,255,.2);font-size:26px">⚽</div>
+        <div><b style="font-size:20px">VIP BTTS</b><div style="font-size:12.5px;opacity:.85">Both teams to score picks</div></div>
+      </div>
+      <div style="font-size:13px;line-height:1.9;margin-bottom:10px">✅ Every pick before kick-off<br>✅ Daily total odds & results<br>✅ Live match alerts</div>
+      <div class="row" id="plW"><div style="font-size:18px">○</div><div><b>Weekly</b></div><div style="margin-left:auto;font-weight:700">Plan A</div></div>
+      <div class="row" id="plM" style="border:2px solid var(--green)"><div style="font-size:18px;color:var(--green)">◉</div><div><b>Monthly</b><span style="color:var(--gold);font-weight:700"> BEST VALUE</span></div><div style="margin-left:auto;font-weight:700">Plan B</div></div>
+      <div class="btn" id="subBtn" style="background:var(--green);color:#fff;margin-top:12px">Subscribe</div>
+      <div style="text-align:center;font-size:12px;color:var(--mut);margin-top:10px">Restore purchases</div>
+      <!-- Google Play sheet -->
+      <div id="sheet" style="position:absolute;left:0;right:0;bottom:0;height:250px;background:#F5F6F8;color:#202124;border-radius:24px 24px 0 0;padding:22px 20px">
+        <div style="width:40px;height:4px;border-radius:2px;background:#C8CBD1;margin:0 auto 16px"></div>
+        <div style="font-size:13px;color:#5F6368">Google Play</div>
+        <div style="font-size:18px;font-weight:700;margin:4px 0 2px">VIP BTTS · Monthly</div>
+        <div style="font-size:12.5px;color:#5F6368;margin-bottom:22px">Renews automatically · cancel anytime</div>
+        <div class="btn" id="gpBtn" style="background:#01875F;color:#fff;border-radius:24px">Subscribe</div>
+      </div>
+    </div>
+
+    <!-- Tips unlocked -->
+    <div class="scr" id="sTips">
+      <h4>VIP BTTS</h4>
+      <div style="display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:rgba(47,203,113,.14);border:1px solid var(--green);font-size:13px;font-weight:700;margin:8px 0 14px">✔ Active · tips unlocked</div>
+      <div class="row tip"><div style="flex:1"><span>Premier League · 17:00</span><b>Arsenal vs Fulham</b></div><div style="text-align:right"><b style="color:var(--teal)">GG</b><span>1.72</span></div></div>
+      <div class="row tip"><div style="flex:1"><span>La Liga · 20:00</span><b>Sevilla vs Betis</b></div><div style="text-align:right"><b style="color:var(--teal)">GG</b><span>1.80</span></div></div>
+      <div class="row tip"><div style="flex:1"><span>Serie A · 21:45</span><b>Roma vs Lazio</b></div><div style="text-align:right"><b style="color:var(--teal)">GG</b><span>1.85</span></div></div>
+      <div id="unlockBadge" style="position:absolute;left:50%;top:430px;transform:translateX(-50%);width:120px;height:120px;border-radius:50%;background:var(--green);display:grid;place-items:center;font-size:58px;box-shadow:0 0 0 14px rgba(47,203,113,.2)">🔓</div>
+    </div>
+
+    <!-- Referral -->
+    <div class="scr" id="sRef">
+      <h4>Refer & Earn</h4><div class="sub">5 points for every friend who joins</div>
+      <div style="border-radius:18px;padding:16px;background:linear-gradient(135deg,#1C2B48,#162039);border:1px solid var(--line);margin-bottom:12px">
+        <div style="font-size:12px;color:var(--mut)">YOUR POINTS</div>
+        <div style="display:flex;align-items:baseline;gap:6px"><b id="pts" style="font-size:44px;font-weight:800;color:var(--gold)">0</b><span style="color:var(--mut);font-size:14px">pts</span></div>
+        <div style="height:7px;border-radius:4px;background:#2A3350;margin-top:8px;overflow:hidden"><i id="ptsBar" style="display:block;height:100%;width:0;background:var(--gold)"></i></div>
+      </div>
+      <div style="font-size:12px;color:var(--mut);margin-bottom:6px">YOUR CODE</div>
+      <div style="height:62px;border-radius:14px;border:2px dashed var(--teal);display:grid;place-items:center;font-size:28px;font-weight:800;letter-spacing:4px;color:var(--teal);margin-bottom:14px">GK7Q4M</div>
+      <div style="display:flex;gap:8px">
+        <div class="btn" id="waBtn" style="flex:1;background:#25D366;color:#fff;font-size:14px">WhatsApp</div>
+        <div class="btn" id="tgBtn" style="flex:1;background:#2AABEE;color:#fff;font-size:14px">Telegram</div>
+        <div class="btn" style="flex:.8;background:var(--card);border:1px solid var(--line);font-size:14px">Copy</div>
+      </div>
+      <!-- toast -->
+      <div id="toast" style="position:absolute;left:14px;right:14px;top:44px;padding:12px 14px;border-radius:16px;background:#fff;color:#111;display:flex;gap:10px;align-items:center;box-shadow:0 12px 30px rgba(0,0,0,.4)">
+        <div style="font-size:26px">🎉</div><div><b id="toastT" style="font-size:14px">Brian joined with your code</b><div style="font-size:12px;color:#555">+5 points added</div></div>
+      </div>
+      <div class="tabbar"><div>🏠<br>Home</div><div>🆓<br>Free</div><div>👑<br>VIP</div><div>📈<br>Results</div><div class="on">🎁<br>Refer</div></div>
+    </div>
+
+    <!-- Rewards -->
+    <div class="scr" id="sRew">
+      <h4>Rewards</h4><div class="sub">Swap your points for free VIP</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin-bottom:12px">
+        <span style="color:var(--mut);font-size:13px">Balance</span><b style="font-size:26px;color:var(--gold)">15 pts</b>
+      </div>
+      <div class="row" style="flex-wrap:wrap;border:2px solid var(--gold)">
+        <div class="ic" style="background:#E2B85C33">👑</div><div><b>Free VIP access</b><span>Ready to claim</span></div>
+        <div class="btn" id="claimBtn" style="margin-left:auto;height:40px;padding:0 18px;background:var(--gold);color:#2A1F05;font-size:14px">Claim</div>
+        <div style="flex-basis:100%;height:6px;border-radius:3px;background:var(--gold);margin-top:10px"></div>
+      </div>
+      <div class="row" style="flex-wrap:wrap;opacity:.6">
+        <div class="ic" style="background:#14C4B833">💎</div><div><b>More VIP days</b><span>Keep inviting</span></div>
+        <div style="flex-basis:100%;height:6px;border-radius:3px;background:#2A3350;margin-top:10px;overflow:hidden"><i style="display:block;width:45%;height:100%;background:var(--teal)"></i></div>
+      </div>
+      <!-- success -->
+      <div id="okModal" style="position:absolute;inset:0;background:rgba(6,9,20,.82);display:grid;place-items:center">
+        <div style="width:290px;padding:26px 20px;border-radius:24px;background:var(--card);border:1px solid var(--gold);text-align:center">
+          <div style="font-size:62px">🎉</div>
+          <div style="font-size:22px;font-weight:800;margin:6px 0">VIP unlocked!</div>
+          <div style="font-size:13px;color:var(--mut)">Your free VIP days are active. Enjoy today's picks.</div>
+        </div>
+      </div>
+      <div class="tabbar"><div>🏠<br>Home</div><div>🆓<br>Free</div><div>👑<br>VIP</div><div>📈<br>Results</div><div class="on">🎁<br>Refer</div></div>
+    </div>
+  </div></div>
+
+  <div class="abs" id="tap"></div>
+
+  <!-- captions -->
+  <div class="abs cap" id="c10"><div class="num">1</div><p>Open the VIP tab<small>Tap 👑 VIP at the bottom</small></p></div>
+  <div class="abs cap" id="c11"><div class="num">2</div><p>Pick a package<small>BTTS, Draws, Exact Score…</small></p></div>
+  <div class="abs cap" id="c12"><div class="num">3</div><p>Choose a plan & subscribe<small>Secure payment with Google Play</small></p></div>
+  <div class="abs cap" id="c13"><div class="num">4</div><p>Tips unlock instantly<small>Every pick, before kick-off</small></p></div>
+
+  <div class="abs cap" id="c20"><div class="num">1</div><p>Open Refer & Earn<small>Your personal code is ready</small></p></div>
+  <div class="abs cap" id="c21"><div class="num">2</div><p>Share your code<small>WhatsApp, Telegram or copy link</small></p></div>
+  <div class="abs cap" id="c22"><div class="num">3</div><p>Friend installs & joins<small>Using your code</small></p></div>
+  <div class="abs cap" id="c23"><div class="num">4</div><p>You earn 5 points<small>For every friend who joins</small></p></div>
+
+  <div class="abs cap" id="c30"><div class="num">1</div><p>Go to Rewards<small>See your points balance</small></p></div>
+  <div class="abs cap" id="c31"><div class="num">2</div><p>Tap Claim<small>When a reward is ready</small></p></div>
+  <div class="abs cap" id="c32"><div class="num">3</div><p>Free VIP unlocked 🎉<small>Keep inviting to earn more</small></p></div>
+
+  <!-- ===== 4: CTA ===== -->
+  <div class="layer" id="L4">
+    <img class="abs" src="../website/logo.jpg" style="left:240px;top:170px;width:240px;height:240px;border-radius:56px;box-shadow:0 30px 90px rgba(226,184,92,.35)">
+    <div class="abs" id="ctaT" style="left:40px;right:40px;top:470px;text-align:center;font-size:56px;font-weight:800;line-height:1.1">Get <span style="color:var(--gold)">GolKral Tips</span> now</div>
+    <div class="abs" id="ctaA" style="left:90px;right:90px;top:660px;height:104px;border-radius:26px;background:#fff;color:#111;display:flex;align-items:center;justify-content:center;gap:18px">
+      <div style="width:0;height:0;border-top:24px solid transparent;border-bottom:24px solid transparent;border-left:38px solid #01875F"></div>
+      <div><div style="font-size:16px;font-weight:600;color:#555">DOWNLOAD ON</div><div style="font-size:34px;font-weight:800;line-height:1">Google Play</div></div>
+    </div>
+    <div class="abs" id="ctaB" style="left:90px;right:90px;top:790px;height:104px;border-radius:26px;background:#2AABEE;color:#fff;display:flex;align-items:center;justify-content:center;gap:16px">
+      <div style="font-size:44px">✈️</div>
+      <div><div style="font-size:16px;font-weight:600;opacity:.9">JOIN OUR CHANNEL</div><div style="font-size:30px;font-weight:800;line-height:1.1">t.me/golkraltips</div></div>
+    </div>
+    <div class="abs" id="ctaC" style="left:0;right:0;top:950px;text-align:center;font-size:22px;color:var(--mut)">Analysis only — no result is ever guaranteed.<br><b style="color:var(--txt)">18+ · Please play responsibly</b></div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const easeOut = k => 1 - Math.pow(1 - clamp(k), 3);
+const easeInOut = k => { k = clamp(k); return k < .5 ? 4*k*k*k : 1 - Math.pow(-2*k + 2, 3) / 2; };
+const back = k => { k = clamp(k); const c = 1.7; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+
+/** 0→1 fade in over [a, a+fi], 1→0 fade out over [b-fo, b]. */
+function vis(t, a, b, fi = .4, fo = .4) {
+  if (t < a || t > b) return 0;
+  return Math.min(clamp((t - a) / fi), clamp((b - t) / fo));
+}
+/** opacity + slide-up for an element shown in [a, b]. */
+function show(el, t, a, b, dy = 24, fi = .45, fo = .35) {
+  const v = vis(t, a, b, fi, fo);
+  const k = easeOut((t - a) / fi);
+  el.style.opacity = v;
+  el.style.transform = `translateY(${(1 - k) * dy}px)`;
+}
+function op(el, v) { el.style.opacity = v; }
+
+const SCENES = [0, 5, 19, 33, 41, 45];
+const PH = { x: 170 + 12, y: 292 + 12 };          // screen origin on the stage
+const tapAt = [];                                  // [time, x, y] in screen coords
+
+// Tap moments (screen-local coords inside the 356x676 screen)
+const TAPS = [
+  [6.6, 178, 646],    // VIP tab
+  [9.0, 178, 220],    // BTTS row
+  [12.4, 178, 424],   // Subscribe
+  [14.9, 178, 586],   // Google Play Subscribe
+  [22.2, 74, 380],    // WhatsApp share
+  [36.6, 278, 226],   // Claim
+];
+
+function render(t) {
+  // story bars
+  const bars = document.querySelectorAll('#bars i');
+  for (let i = 0; i < 5; i++) bars[i].style.width = (clamp((t - SCENES[i]) / (SCENES[i + 1] - SCENES[i])) * 100) + '%';
+
+  // ---- intro 0–5
+  op($('L0'), vis(t, 0, 5.2, .01, .5));
+  const m = back((t - .1) / .8);
+  $('introMark').style.transform = `scale(${lerp(.3, 1, m)}) rotate(${(1 - clamp((t - .1) / .8)) * -90}deg)`;
+  $('introMark').style.opacity = clamp((t - .1) / .3);
+  show($('introT'), t, .6, 99);
+  show($('introS'), t, 1.0, 99);
+  [...$('introChips').children].forEach((c, i) => {
+    const k = back((t - 1.6 - i * .25) / .5);
+    c.style.opacity = clamp((t - 1.6 - i * .25) / .2);
+    c.style.transform = `scale(${lerp(.5, 1, k)})`;
+  });
+
+  // ---- section titles
+  op($('L1'), vis(t, 5, 19, .5, .4));
+  op($('L2'), vis(t, 19, 33, .5, .4));
+  op($('L3'), vis(t, 33, 41, .5, .4));
+  for (const L of ['L1', 'L2', 'L3']) {
+    const a = { L1: 5, L2: 19, L3: 33 }[L];
+    const k = easeOut((t - a) / .6);
+    $(L).querySelector('.title').style.transform = `translateY(${(1 - k) * 30}px)`;
+  }
+
+  // ---- phone in/out
+  const pv = vis(t, 5.1, 41, .7, .5);
+  const pk = easeOut((t - 5.1) / .8);
+  $('phone').style.opacity = pv;
+  $('phone').style.transform = `translateY(${(1 - pk) * 160}px) scale(${lerp(.92, 1, pk)})`;
+
+  // screens
+  const scr = (id, a, b, fi = .3, fo = .3) => op($(id), vis(t, a, b, fi, fo));
+  scr('sVip', 5.1, 9.6, .01);
+  scr('sPay', 9.5, 15.9);
+  scr('sTips', 15.8, 19.3, .3, .01);
+  scr('sRef', 19.2, 33.2);
+  scr('sRew', 33.1, 41.2, .3, .01);
+
+  // VIP list: rows cascade in, highlight BTTS on tap
+  for (let i = 0; i < 6; i++) {
+    const r = $('pk' + i), k = easeOut((t - 5.6 - i * .12) / .4);
+    r.style.opacity = k;
+    r.style.transform = `translateX(${(1 - k) * 40}px)`;
+  }
+  const hl = vis(t, 8.95, 9.7, .1, .2);
+  $('pk1').style.background = `rgba(39,174,96,${.08 + hl * .35})`;
+
+  // Pay sheet slides up
+  const sk = easeOut((t - 12.8) / .5) - easeOut((t - 15.4) / .4);
+  $('sheet').style.transform = `translateY(${(1 - clamp(sk)) * 270}px)`;
+  $('subBtn').style.transform = `scale(${1 - vis(t, 12.3, 12.7, .1, .2) * .06})`;
+  $('gpBtn').style.transform = `scale(${1 - vis(t, 14.8, 15.2, .1, .2) * .06})`;
+
+  // Tips cascade + unlock badge
+  document.querySelectorAll('#sTips .tip').forEach((r, i) => {
+    const k = easeOut((t - 16.1 - i * .15) / .4);
+    r.style.opacity = k; r.style.transform = `translateY(${(1 - k) * 20}px)`;
+  });
+  const ub = back((t - 16.0) / .5);
+  $('unlockBadge').style.opacity = vis(t, 16.0, 18.0, .15, .5);
+  $('unlockBadge').style.transform = `translateX(-50%) scale(${lerp(.4, 1, ub)})`;
+
+  // Referral: points count + toast
+  let pts = 0;
+  if (t > 27.2) pts = 5;
+  if (t > 29.6) pts = 10;
+  if (t > 31.4) pts = 15;
+  $('pts').textContent = pts;
+  $('ptsBar').style.width = (pts / 20 * 100) + '%';
+  const toastName = t < 29.4 ? 'Brian joined with your code' : t < 31.2 ? 'Aisha joined with your code' : 'Kevin joined with your code';
+  $('toastT').textContent = toastName;
+  const tv = Math.max(vis(t, 26.6, 28.6, .3, .3), vis(t, 29.2, 30.8, .3, .3), vis(t, 31.0, 32.8, .3, .3));
+  $('toast').style.opacity = tv;
+  $('toast').style.transform = `translateY(${(1 - easeOut(tv)) * -30}px)`;
+  $('waBtn').style.transform = `scale(${1 - vis(t, 22.1, 22.5, .1, .2) * .08})`;
+
+  // Rewards: claim + success
+  $('claimBtn').style.transform = `scale(${1 + Math.sin(t * 6) * .03 * (t > 34 && t < 36.5) - vis(t, 36.5, 36.9, .1, .2) * .08})`;
+  const ok = vis(t, 37.2, 41.2, .3, .01);
+  $('okModal').style.opacity = ok;
+  $('okModal').firstElementChild.style.transform = `scale(${lerp(.7, 1, back((t - 37.2) / .5))})`;
+
+  // tap ring
+  let tapV = 0, tx = 0, ty = 0, ts = 1;
+  for (const [at, x, y] of TAPS) {
+    const d = t - at;
+    if (d > -.5 && d < .45) {
+      tx = PH.x + x; ty = PH.y + y;
+      tapV = d < 0 ? clamp((d + .5) / .25) : clamp(1 - d / .45);
+      ts = d < 0 ? 1 : 1 + d * 1.2;
+    }
+  }
+  const tap = $('tap');
+  tap.style.left = tx + 'px'; tap.style.top = ty + 'px';
+  tap.style.opacity = tapV; tap.style.transform = `scale(${ts})`;
+
+  // captions
+  const caps = [
+    ['c10', 5.4, 8.6], ['c11', 8.6, 10.8], ['c12', 10.8, 15.6], ['c13', 15.6, 19],
+    ['c20', 19.4, 21.6], ['c21', 21.6, 25.8], ['c22', 25.8, 29.0], ['c23', 29.0, 33],
+    ['c30', 33.4, 35.8], ['c31', 35.8, 37.4], ['c32', 37.4, 41],
+  ];
+  for (const [id, a, b] of caps) show($(id), t, a, b, 30, .35, .25);
+
+  // ---- CTA 41–45
+  op($('L4'), vis(t, 41, 45.1, .5, .01));
+  const L4 = $('L4').children;
+  const ck = back((t - 41.1) / .6);
+  L4[0].style.transform = `scale(${lerp(.5, 1, ck)})`;
+  show($('ctaT'), t, 41.4, 99);
+  show($('ctaA'), t, 41.8, 99, 40);
+  show($('ctaB'), t, 42.1, 99, 40);
+  show($('ctaC'), t, 42.5, 99);
+  const pulse = t > 42.6 ? 1 + Math.sin((t - 42.6) * 7) * .025 : 1;
+  $('ctaA').style.transform += ` scale(${pulse})`;
+}
+window.render = render;
+render(0);
+</script>
+</body>
+</html>
